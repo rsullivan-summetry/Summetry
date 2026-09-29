@@ -117,12 +117,12 @@ If you skipped step 2 and extracted first, unblock each `.xlsm` individually the
 
 ### Upgrading from an earlier Summetry version
 
-For future releases: open the new file, enable macros, and use the **Import from Previous Version** button in the Upgrading section of Help & About. Your old file is opened read-only and never changed. If Excel reports that a workbook with the same name is already open, rename your old file first (for example, `Summetry_old.xlsm`) and try again.
+For future releases: open the new file, enable macros, and use the **Import from Previous Version** button in the Upgrading section of Help & About. Summetry reads a temporary copy of your old file, so the old file is never changed and may have the same name as the new one. Close the old file first if it is open in Excel.
 
 ## Protecting your data
 
-- **Backups.** A backup copy is saved each time you close the workbook, to a "Backups" folder beside the workbook or to any folder you choose in Settings. By default every backup is kept; set a retention number in Settings if you'd rather keep only the most recent ones.
-- **OneDrive.** If your workbook is in a OneDrive-synced folder, choose a backup folder in Settings (an external drive is a good choice). Left at the default, backups can't be created and you'll see a "backup failed" message each time you close.
+- **Backups.** A backup copy is saved each time you close the workbook, to a "Backups" folder beside the workbook or to any folder you choose in Settings. If you close with unsaved changes, Summetry first asks whether to save them; if you choose not to, the backup still holds that session and its name ends in `_unsaved`. By default every backup is kept; set a retention number in Settings if you'd rather keep only the most recent ones (saved and unsaved backups are counted separately).
+- **OneDrive.** If your workbook is in a OneDrive-synced folder, backups go to the "Backups" folder beside it as usual, and OneDrive syncs them too (each one is about the size of your workbook). If that folder can't be found on your PC (a synced SharePoint library, for example), backups go to `Summetry\Backups` in your local AppData folder instead, and the first one tells you where. You can choose a different backup folder in Settings at any time; an external drive is a good choice.
 - **Password.** Your file holds your financial history. To require a password to open it, use **File > Info > Protect Workbook > Encrypt with Password**. The macros keep working. Keep the password somewhere safe: if it is lost, the file cannot be opened by anyone, including you.
 - **Account numbers.** Account Manager has an Account Number field. The last four digits are enough to tell your accounts apart; there is no need to enter full account numbers.
 
@@ -151,9 +151,10 @@ This workbook contains VBA code that exists only to automate the spreadsheet's o
 
 - The macros never connect to the internet.
 - The only files they create are:
-  - a backup copy each time you close the workbook (on by default; older backups beyond your retention setting are deleted),
-  - the archive copy made by the optional year-end rollover, and
-  - a CSV export of your transactions, if you request one.
+  - a backup copy each time you close the workbook (on by default; older backups beyond your retention setting are deleted), in the folder you choose in Settings, beside the workbook, or (for a workbook in an online library with no folder on your PC) in `Summetry\Backups` in your local AppData folder,
+  - the archive copy made by the optional year-end rollover,
+  - a CSV export of your transactions, if you request one, and
+  - while Import from Previous Version runs, a temporary copy of your old workbook in Windows' temporary folder, deleted when the import ends.
 
   They read only the files you choose: bank files you import, and your old workbook when you upgrade.
 - They do not alter system files, install software, or run hidden code.
