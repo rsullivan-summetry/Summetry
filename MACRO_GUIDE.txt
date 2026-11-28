@@ -1,0 +1,204 @@
+================================================================================
+Summetry - Enabling Macros (Read Me First)
+Version 2026.001 (November 2026)
+================================================================================
+
+Summetry is an Excel workbook that uses VBA macros for all of its automation:
+buttons, scheduling, reports, reconciliation, imports, and more. Because the
+workbooks are macro-enabled files (.xlsm) downloaded from the internet, recent
+versions of Excel will block their macros until you take two quick one-time
+actions: UNBLOCK the file, then ENABLE macros. The whole thing takes about a
+minute.
+
+Everything in this guide applies equally to both workbooks in the download:
+Summetry.xlsm (empty, for your own data) and Summetry_SampleData.xlsm
+(fictional data, for exploring).
+
+This guide is for Microsoft 365 on Windows desktop. See "System requirements"
+at the end for why other Excel versions - including perpetual Excel 2024, 2021,
+2019, 2016 and Excel LTSC - are not supported, and why Mac, Excel for the web,
+and the mobile/tablet apps cannot run it.
+
+
+THE SHORT VERSION
+--------------------------------------------------------------------------------
+  1. Download and SAVE the ZIP to a normal folder (for example, Documents).
+  2. UNBLOCK the ZIP: right-click it > Properties > check "Unblock" > OK.
+     THEN extract it. (Unblocking the ZIP first means the files inside come
+     out already unblocked.)
+  3. OPEN a workbook and click "Enable Content" (and "Enable Editing" if
+     asked).
+  4. On first open with no accounts yet, a Getting Started reminder appears on
+     the Dashboard pointing you to the Getting Started section of Help & About.
+     You are ready to go.
+
+If you already extracted without unblocking, see Step 2 below to unblock the
+.xlsm files directly.
+
+
+STEP 1 - DOWNLOAD AND SAVE
+--------------------------------------------------------------------------------
+Save the ZIP to a real folder on your PC (such as Documents or Desktop). Do not
+try to run anything from inside the browser's download popup or from inside a
+ZIP preview window - save it, unblock it, and extract it first.
+
+
+STEP 2 - UNBLOCK (the step people miss)
+--------------------------------------------------------------------------------
+Windows tags files that came from the internet with a hidden "came from another
+computer" marker. Current versions of Microsoft 365 use that marker to BLOCK
+macros automatically.
+
+When that happens you may first see a light-yellow bar:
+  "PROTECTED VIEW  Be careful - files from the Internet can contain viruses..."
+with an "Enable Editing" button. After you click "Enable Editing", a pink-red
+bar appears:
+  "SECURITY RISK  Microsoft has blocked macros from running because the source
+  of this file is untrusted."
+It has NO "Enable Content" button; its "Learn More" button only opens a
+Microsoft web page. Unblocking removes the marker so Excel will let you enable
+macros normally.
+
+The marker is placed on the ZIP itself and carries over to the files inside
+when you extract with Windows' built-in "Extract All". Cleanest order:
+
+  1. Right-click the ZIP > Properties > check "Unblock" > OK.
+  2. THEN extract the workbooks.
+
+If you already extracted, unblock each workbook directly:
+  a. Close the file if it is open.
+  b. In File Explorer, right-click the .xlsm file and choose Properties.
+  c. On the General tab, look at the bottom for a Security line that reads
+     "This file came from another computer and might be blocked..."
+  d. Check the "Unblock" box next to it, then click Apply / OK.
+
+If you do not see an "Unblock" box, the file is not blocked - skip to Step 3.
+(Some third-party ZIP tools, such as 7-Zip, may not pass the marker on to the
+extracted files at all; the Properties check above tells you either way.)
+
+
+STEP 3 - OPEN AND ENABLE MACROS
+--------------------------------------------------------------------------------
+Open the file. Depending on your settings you may see one or both of these:
+
+  - A yellow bar: "PROTECTED VIEW  Be careful - files from the
+    Internet can contain viruses..." Click "Enable Editing".
+  - A yellow bar: "SECURITY WARNING  Macros have been disabled." Click
+    "Enable Content".
+
+Clicking Enable Content tells Excel to trust this workbook from now on, so you
+should not have to repeat this each time you open it. (Excel remembers the
+trust by file location - if you later move or rename the file, you may be
+asked once more.)
+
+If no yellow bar appears and the workbook simply opens on the Dashboard, either
+the folder is one of your Trusted Locations, or Excel is set to run all macros
+without asking (File > Options > Trust Center > Trust Center Settings > Macro
+Settings). Nothing more to do - although "Enable all macros" is not a
+recommended setting for everyday use, since it applies to every file you open.
+
+
+STEP 4 - GETTING STARTED
+--------------------------------------------------------------------------------
+The first time you open the workbook with no accounts yet, the Dashboard shows
+a Getting Started reminder that points you to the Getting Started section of
+the Help & About sheet, which walks you through setting things up. You can open
+Help & About at any time from the navigation bar at the top of every sheet;
+the reminder clears itself once you add your first account. Every sheet also
+has a "?" icon near its title that opens a help panel for that sheet.
+
+If you opened Summetry_SampleData.xlsm instead, explore freely - every
+account, transaction, and balance in it is fictional. When you are ready to
+track your own finances, start fresh in Summetry.xlsm and keep that as your
+one live file.
+
+
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+"I see a red SECURITY RISK bar with only a Learn More button."
+  The file is still blocked. Close it, do Step 2 (unblock via Properties), then
+  reopen.
+
+"The file opens straight to the Help & About sheet with a red or yellow bar."
+  That is the workbook telling you macros have not run yet. Follow Steps 2
+  and 3; once macros are enabled, the file opens to the Dashboard.
+
+"There is no yellow bar at all, and the buttons do nothing."
+  Your Excel may be set to block all macros silently. Go to File > Options >
+  Trust Center > Trust Center Settings > Macro Settings and choose "Disable
+  VBA macros with notification" (this lets Excel ask you before running
+  code). Click OK, restart Excel, and reopen the file.
+
+"Enable Content does nothing, or the macros still do not run."
+  - Confirm you are on Microsoft 365 for Windows DESKTOP, not Excel for the
+    web or a phone or tablet app. The web and mobile apps cannot run VBA at
+    all.
+  - Confirm the file is still an .xlsm (or .xlsb). If it was ever saved as
+    .xlsx, the macros were stripped out permanently. Extract a fresh copy from
+    the ZIP.
+
+"I have Excel 2024 (or 2021, or LTSC) and the checkboxes show as TRUE/FALSE."
+  Those clickable in-cell checkboxes are a Microsoft 365 feature. Perpetual
+  Excel cannot run this workbook correctly. See "System requirements" below.
+
+"I do not want to click Enable every time."
+  You normally only have to do it once (see Step 3). If Excel keeps asking,
+  put the file in a Trusted Location: File > Options > Trust Center > Trust
+  Center Settings > Trusted Locations > Add new location.
+  - Trust a dedicated folder that holds only your Summetry file, such as
+    Documents\Summetry. Do not trust a broad folder like Documents,
+    Downloads, or a whole drive: every file in a trusted folder runs its
+    macros without asking.
+  - Trusted Locations may not apply when the workbook is opened from a
+    OneDrive or SharePoint folder. If Excel still asks after you add the
+    folder, clicking Enable Content once per file is the simpler choice.
+
+"My work or school PC will not let me unblock it."
+  Managed devices sometimes enforce policies that block macros regardless. You
+  may need to use a personal PC, or ask your IT administrator.
+
+
+WHY MACROS, AND ARE THEY SAFE
+--------------------------------------------------------------------------------
+Macro Security and Transparency Statement: This workbook contains Visual Basic
+for Applications (VBA) code that exists only to automate and enhance the
+spreadsheet's own functions, and you can read every line of it.
+
+  - What the code does and does not do: The macros never connect to the
+    internet. The only files they create are a backup copy each time you close
+    the workbook (on by default; older backups beyond your retention setting
+    are deleted; for a workbook in an online library with no folder on your
+    PC, backups go to Summetry\Backups in your local AppData folder), the
+    archive copy made by the optional year-end rollover, a CSV export of your
+    transactions if you request one, and, while Import from Previous Version
+    runs, a temporary copy of your old workbook in Windows' temporary folder,
+    deleted when the import ends. They read only the files you choose: bank
+    files you import, and your old workbook when you upgrade. They do not
+    alter system files, install software, or run hidden code.
+  - Full transparency: All code is accessible and password-free. To read the
+    logic yourself, press Alt + F11 to open the Visual Basic Editor. The
+    download also includes Summetry_VBA_Source.txt, a plain-text listing of
+    every module, so you can review everything before opening the workbook at
+    all.
+
+To keep the automation working, leave the file saved as a macro-enabled
+workbook - .xlsm, or .xlsb (Excel Binary Workbook) if you prefer a smaller
+file. Do not convert it to .xlsx - that permanently deletes all the code.
+
+
+SYSTEM REQUIREMENTS
+--------------------------------------------------------------------------------
+Supported:     Microsoft 365 on Windows desktop only.
+
+Not supported: Perpetual / one-time-purchase Excel (Excel 2024, 2021, 2019,
+               2016 and older) and Excel LTSC. The workbook relies on clickable
+               in-cell checkboxes, and a few functions, that are currently
+               available only in Microsoft 365; in perpetual versions the
+               checkboxes appear as TRUE/FALSE text and cannot be clicked, so
+               the workbook will not work. macOS is not currently supported.
+               Excel for the web and the mobile/tablet apps cannot run VBA
+               macros at all.
+
+Summetry is a free, public-domain (CC0 1.0) project by Russell Sullivan.
+Official download and bug reports: https://github.com/rsullivan-summetry/Summetry
+Provided as-is, with no warranty and no official support.
